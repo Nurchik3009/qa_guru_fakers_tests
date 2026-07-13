@@ -1,6 +1,7 @@
 package tests;
 
 import org.junit.jupiter.api.Test;
+import testdata.TestData;
 
 import static testdata.TestData.*;
 
@@ -9,54 +10,58 @@ public class StudentRegistrationFormTest extends TestBase {
     @Test
     void successfulFillFormTest() {
 
+        TestData data = new TestData();
+
         registrationPage
                 .openPage()
                 .removeBanners()
-                .typeFirstName(studentFirstName)
-                .typeLastName(studentLastName)
-                .typeEmail(studentEmail)
-                .setGender(studentGender)
-                .typePhoneNumber(studentPhone)
-                .setDateOfBirth(studentBirthDay, studentBirthMonth, studentBirthYear)
-                .typeSubject(studentSubject)
-                .setHobby(studentHobby)
-                .uploadPicture(studentPicture)
-                .typeCurrentAddress(studentAddress)
-                .setStateAndCity(studentState, studentCity)
+                .typeFirstName(data.name)
+                .typeLastName(data.surname)
+                .typeEmail(data.email)
+                .setGender(data.gender)
+                .typePhoneNumber(data.phoneNumber)
+                .setDateOfBirth(data.dayOfBirth, data.monthOfBirth, data.yearOfBirth)
+                .typeSubject(data.subjects)
+                .setHobby(data.hobbies)
+                .uploadPicture(data.imgText)
+                .typeCurrentAddress(data.address)
+                .setStateAndCity(data.state, data.city)
                 .submit()
                 .checkRegistrationResult()
-                .checkResult("Student Name", studentFirstName + " " + studentLastName)
-                .checkResult("Student Email", studentEmail)
-                .checkResult("Gender", studentGender)
-                .checkResult("Mobile", studentPhone)
+                .checkResult("Student Name", data.name + " " + data.surname)
+                .checkResult("Student Email", data.email)
+                .checkResult("Gender", data.gender)
+                .checkResult("Mobile", data.phoneNumber)
                 .checkResult("Date of Birth",
-                        studentBirthDay + " " + studentBirthMonth + "," + studentBirthYear)
-                .checkResult("Subjects", studentSubject)
-                .checkResult("Hobbies", studentHobby)
-                .checkResult("Picture", studentPicture)
-                .checkResult("Address", studentAddress)
-                .checkResult("State and City", studentState + " " + studentCity);
+                        data.dayOfBirth + " " + data.monthOfBirth + "," + data.yearOfBirth)
+                .checkResult("Subjects", data.subjects)
+                .checkResult("Hobbies", data.hobbies)
+                .checkResult("Picture", data.imgText)
+                .checkResult("Address", data.address)
+                .checkResult("State and City", data.state + " " + data.city);
     }
 
     @Test
     void submitFormWithRequiredFieldsOnlyTest() {
+        TestData data = new TestData();
 
         registrationPage
                 .openPage()
                 .removeBanners()
-                .typeFirstName(studentFirstName)
-                .typeLastName(studentLastName)
-                .setGender(studentGender)
-                .typePhoneNumber(studentPhone)
+                .typeFirstName(data.name)
+                .typeLastName(data.surname)
+                .setGender(data.gender)
+                .typePhoneNumber(data.phoneNumber)
                 .submit()
                 .checkRegistrationResult()
-                .checkResult("Student Name", studentFirstName + " " + studentLastName)
-                .checkResult("Gender", studentGender)
-                .checkResult("Mobile", studentPhone);
+                .checkResult("Student Name", data.name + " " + data.surname)
+                .checkResult("Gender", data.gender)
+                .checkResult("Mobile", data.phoneNumber);
     }
 
     @Test
     void emptyFormNegativeTest() {
+        TestData data = new TestData();
 
         registrationPage
                 .openPage()
@@ -66,48 +71,52 @@ public class StudentRegistrationFormTest extends TestBase {
 
     @Test
     void missingFirstNameNegativeTest() {
+        TestData data = new TestData();
 
         registrationPage
                 .openPage()
                 .removeBanners()
-                .typeLastName(studentLastName)
-                .setGender(studentGender)
-                .typePhoneNumber(studentPhone)
+                .typeLastName(data.surname)
+                .setGender(data.gender)
+                .typePhoneNumber(data.phoneNumber)
                 .submit();
     }
 
     @Test
     void missingGenderNegativeTest() {
+        TestData data = new TestData();
 
         registrationPage
                 .openPage()
                 .removeBanners()
-                .typeFirstName(studentFirstName)
-                .typeLastName(studentLastName)
-                .typePhoneNumber(studentPhone)
+                .typeFirstName(data.name)
+                .typeLastName(data.surname)
+                .typePhoneNumber(data.phoneNumber)
                 .submit();
     }
 
     @Test
     void invalidPhoneNumberNegativeTest() {
+        TestData data = new TestData();
 
         registrationPage
                 .openPage()
                 .removeBanners()
-                .typeFirstName(studentFirstName)
-                .typeLastName(studentLastName)
-                .setGender(studentGender)
-                .typePhoneNumber(invalidPhone)
+                .typeFirstName(data.name)
+                .typeLastName(data.surname)
+                .setGender(data.gender)
+                .typePhoneNumber(data.invalidPhone)
                 .submit();
     }
 
     @Test
     void invalidEmailNegativeTest() {
+        TestData data = new TestData();
 
         registrationPage
                 .openPage()
                 .removeBanners()
-                .typeEmail(invalidEmail)
+                .typeEmail(data.invalidEmail)
                 .submit();
     }
 }

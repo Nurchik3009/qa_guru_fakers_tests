@@ -37,10 +37,13 @@ public class RegistrationPage {
         $(".practice-form-wrapper")
                 .shouldHave(text("Student Registration Form"));
 
+        executeJavaScript("document.body.style.zoom='0.8'");
+
         return this;
     }
 
     public RegistrationPage removeBanners() {
+
         executeJavaScript("document.getElementById('fixedban')?.remove();");
         executeJavaScript("document.querySelector('footer')?.remove();");
         return this;
@@ -83,7 +86,7 @@ public class RegistrationPage {
     }
 
     public RegistrationPage setHobby(String value) {
-        hobbiesWrapper.$(byText(value)).click();
+        executeJavaScript("arguments[0].click();", hobbiesWrapper.$(byText(value)).scrollTo());
         return this;
     }
 
@@ -98,15 +101,15 @@ public class RegistrationPage {
     }
 
     public RegistrationPage setState(String value) {
-        stateDropdown.click();
-        stateCityWrapper.$(byText(value)).click();
+        stateDropdown.scrollTo().click();
+        stateCityWrapper.$(byText(value)).scrollTo().click();
 
         return this;
     }
 
     public RegistrationPage setCity(String value) {
-        cityDropdown.click();
-        stateCityWrapper.$(byText(value)).click();
+        cityDropdown.scrollTo().click();
+        stateCityWrapper.$(byText(value)).scrollTo().click();
 
         return this;
     }

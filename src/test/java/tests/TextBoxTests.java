@@ -1,53 +1,56 @@
 package tests;
 
 import org.junit.jupiter.api.Test;
-
-import static testdata.TestData.*;
+import testdata.TestData;
 
 public class TextBoxTests extends TestBase {
 
     @Test
     void successfulFillFormTest() {
+        TestData data = new TestData();
 
         textBoxPage
                 .openPage()
-                .typeUserName(userName)
-                .typeUserEmail(userEmail)
-                .typeCurrentAddress(currentAddress)
-                .typePermanentAddress(permanentAddress)
+                .typeUserName(data.userName)
+                .typeUserEmail(data.userEmail)
+                .typeCurrentAddress(data.currentAddress)
+                .typePermanentAddress(data.permanentAddress)
                 .submitForm()
-                .checkField("name", userName)
-                .checkField("email", userEmail)
-                .checkField("currentAddress", currentAddress)
-                .checkField("permanentAddress", permanentAddress);
+                .checkField("name", data.userName)
+                .checkField("email", data.userEmail)
+                .checkField("currentAddress", data.currentAddress)
+                .checkField("permanentAddress", data.permanentAddress);
     }
 
     @Test
     void successfulFillFormWithoutAddressTest() {
+        TestData data = new TestData();
 
         textBoxPage
                 .openPage()
-                .typeUserName(userName)
-                .typeUserEmail(userEmail)
+                .typeUserName(data.userName)
+                .typeUserEmail(data.userEmail)
                 .submitForm()
-                .checkField("name", userName)
-                .checkField("email", userEmail);
+                .checkField("name", data.userName)
+                .checkField("email", data.userEmail);
     }
 
     @Test
     void successfulFillFormWithoutAddressTest_chaining() {
+        TestData data = new TestData();
 
         textBoxPage
                 .openPage()
-                .typeUserName(userName)
-                .typeUserEmail(userEmail)
+                .typeUserName(data.userName)
+                .typeUserEmail(data.userEmail)
                 .submitForm()
-                .checkField("name", userName)
-                .checkField("email", userEmail);
+                .checkField("name", data.userName)
+                .checkField("email", data.userEmail);
     }
 
     @Test
     void emptyFormTest() {
+        TestData data = new TestData();
 
         textBoxPage
                 .openPage()
