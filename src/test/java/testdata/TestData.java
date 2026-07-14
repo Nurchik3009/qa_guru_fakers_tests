@@ -9,13 +9,11 @@ public class TestData {
     private final Faker faker = new Faker();
     private final Faker fakerRu = new Faker(new Locale("ru"));
 
-    // Данные для TextBoxTests
     public String userName = fakerRu.name().fullName();
     public String userEmail = faker.internet().emailAddress();
     public String currentAddress = fakerRu.address().fullAddress();
     public String permanentAddress = fakerRu.address().fullAddress();
 
-    // Данные для StudentRegistrationFormTest
     public String name = fakerRu.name().firstName();
     public String surname = fakerRu.name().lastName();
     public String email = faker.internet().emailAddress();
@@ -38,9 +36,6 @@ public class TestData {
 
     public String city = generateCity(state);
 
-    public String successfulMessage = "Thanks for submitting the form";
-
-    // Вспомогательный метод для связки Штат - Город
     private String generateCity(String state) {
         switch (state) {
             case "NCR":
@@ -56,7 +51,6 @@ public class TestData {
         }
     }
 
-    // Негативные данные
     public String invalidEmail = "invalidEmail";
     public String invalidPhone = "12345";
 }

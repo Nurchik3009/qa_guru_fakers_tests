@@ -3,8 +3,6 @@ package tests;
 import org.junit.jupiter.api.Test;
 import testdata.TestData;
 
-import static testdata.TestData.*;
-
 public class StudentRegistrationFormTest extends TestBase {
 
     @Test
